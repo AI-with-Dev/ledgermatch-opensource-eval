@@ -19,3 +19,7 @@
 | Demo and communication | 10 | Clear demonstration (4), technical viva (3), documentation evidence (3) |
 
 Code-only submissions are incomplete. Mentors check the three files before scoring.
+
+## Browser evaluation evidence
+
+Open one pull request from your fork branch to `Zenith-Opensource/ledgermatch:main`. Complete `approach.md`, `challenges.md`, `optimizations.md` and `ai-usage.md` in the root of your fork. Include launch and test commands, before/after evidence, a sample input, and steps to demonstrate your original browser feature.

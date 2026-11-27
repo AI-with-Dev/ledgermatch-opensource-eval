@@ -1,17 +1,10 @@
-# Start here · LedgerMatch
+# Start here
 
-**Difficulty** · Intermediate · upper. Deduplication, refund boundaries, and normalized settlement reconciliation.
+1. Fork [Zenith-Opensource/ledgermatch](https://github.com/Zenith-Opensource/ledgermatch) and clone your fork.
+2. From the repository root, run `git switch -c evaluation/your-handle`.
+3. Run `python3 app.py` and open http://127.0.0.1:8765. Use Python 3.9 or newer. On Windows, replace `python3` with `py -3`.
+4. In a second terminal, run `python3 -m unittest discover -v`. The baseline is **56 passing and 244 intentional failures** out of 300. Keep the supplied tests. The optional offline demo is `python3 demo.py`.
+5. Read [ISSUES.md](ISSUES.md), fix the three workflows and add regression tests. Show net payments, refund states and settlement exceptions with expected and actual totals. Build one original feature with HTML/CSS and Python.
+6. Complete the documentation and open one PR from your fork branch to `Zenith-Opensource/ledgermatch:main`. Follow [CONTRIBUTING.md](CONTRIBUTING.md).
 
-1. Read [README.md](README.md) for the problem and [ISSUES.md](ISSUES.md) for the three assigned bugs.
-2. Fork this repository, clone your fork, and create a solution branch. Open the cloned repository root in your terminal.
-3. Use Python 3.9 or newer. No packages need to be installed.
-
-```sh
-python3 demo.py
-python3 -m unittest discover -v
-```
-
-On Windows, use `py -3` in place of `python3` if needed. The demo processes 6,000 synthetic records. The initial test run should report **300 tests, 244 intentional assertion failures, and 56 passes**. An import error or zero discovered tests indicates a setup problem. Confirm that your terminal is in the folder containing `demo.py` and all three test modules.
-
-4. Investigate the failures in `test_contract.py`, `test_extended_contract.py`, and `test_scale_contract.py`. Trace failures to the responsible functions in `workflows.py`. Keep the supplied tests and dataset intact. Fix the three assigned bugs, implement one useful feature, and add regression tests.
-5. Follow [CONTRIBUTING.md](CONTRIBUTING.md). Complete the three required Markdown templates in your submission folder, include before/after test results, and open a pull request from your fork into this repository's `main` branch. Reference the corresponding sections in [ISSUES.md](ISSUES.md).
+If port 8765 is busy, run `python3 app.py --port 8766` and open http://127.0.0.1:8766.

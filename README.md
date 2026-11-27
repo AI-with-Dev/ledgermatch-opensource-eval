@@ -2,14 +2,9 @@
 
 A merchant receives two copies of a capture notification, a partial refund and a settlement with a differently formatted reference. Show the finance team which balances agree and which records need investigation.
 
-Run these commands inside this folder (Python 3.9+, standard library only).
+## Start the browser app
 
-```sh
-python3 demo.py
-python3 -m unittest -v
-```
-
-The demo reads 6,000 synthetic JSONL records. Each record names an operation and its positional inputs. Edit the existing workflow module, keep passing cases green, and add a useful report of your choice. Demonstrate one record before and after your fix.
+Run `python3 app.py` from the repository root using Python 3.9 or newer (Windows: `py -3 app.py`). Open http://127.0.0.1:8765. See [STUDENT-START.md](STUDENT-START.md) for the full setup.
 
 ## Issue 1 · Prevent duplicate postings
 
@@ -23,8 +18,6 @@ Given a positive capture and cumulative refund in paise, return captured, partia
 
 For one merchant and currency, match the reference ignoring case, hyphens and outer whitespace. Sum distinct settlement rows supplied for that reference. Return missing, matched, short or excess. Inputs already have unique row IDs upstream.
 
-## How to contribute
+## Your contribution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the fork, branch and pull request workflow.
-
-Complete [approach.md](approach.md), [challenges.md](challenges.md) and [optimizations.md](optimizations.md).
+Fix the three workflows and build one original feature using HTML/CSS and Python. Keep the supplied tests intact and add regression tests. Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the [issue briefs](ISSUES.md).
