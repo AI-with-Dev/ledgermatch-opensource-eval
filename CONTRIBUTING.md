@@ -1,25 +1,23 @@
-## Contribution guide
+# Contribution guide
 
-1. Fork the assigned repository. Use Code → Local to copy your fork URL. Run `git clone YOUR_FORK_URL`, enter the cloned folder and run `git switch -c evaluation/YOUR_HANDLE`.
-2. Read this README. Run its demo and tests. Pick one failure and explain its user impact. Read the three issue files.
-3. Fix all three issues. Implement one additional feature that helps a user make a decision. Add regression tests for each fix and your feature. Preserve supplied tests and input data.
-4. Copy the root Markdown templates into `submissions/YOUR_HANDLE/`. Complete **approach.md**, **challenges.md** and **optimizations.md**. All three are compulsory. Record decisions as you work. Include an unsuccessful attempt or an honest account of what you checked, and distinguish measured improvements from ideas. Disclose any AI assistance in ai-usage.md.
-5. Commit focused changes, push with `git push -u origin HEAD`, and open a PR against the organiser’s main branch. Reference the three assigned issues, give the exact demo command, before/after test results and one example output. Respond to review on the same branch. Submit the PR URL.
-6. Demo the user problem, run one boundary case, explain a design decision and show the original feature. A local CLI demo is sufficient. A deployed preview is optional.
+1. Fork [Zenith-Opensource/ledgermatch](https://github.com/Zenith-Opensource/ledgermatch) and clone your fork. From the repository root, create your working branch with `git switch -c evaluation/YOUR_HANDLE`.
+2. Read [README.md](README.md), [STUDENT-START.md](STUDENT-START.md) and [ISSUES.md](ISSUES.md). Start the browser app with `python3 app.py` and open http://127.0.0.1:8765. Use Python 3.9 or newer; on Windows replace `python3` with `py -3`.
+3. In a second terminal, run `python3 -m unittest discover -v`. Record the starter result and reproduce one failure before editing. Preserve the supplied tests and input data.
+4. Fix all three assigned workflows. Build one original feature using HTML/CSS and Python. Add your own regression tests for the fixes and the feature, including normal and boundary cases.
+5. Complete `approach.md`, `challenges.md`, `optimizations.md` and `ai-usage.md` **in the root of your fork**, beside `app.py`. Use the existing root templates. Do not create a separate `submissions/YOUR_HANDLE/` documentation copy. Record decisions, unsuccessful attempts or checks, measured improvements and any AI assistance according to the evaluator's policy.
+6. Commit focused changes, push with `git push -u origin HEAD`, and open one pull request from your fork branch to **`Zenith-Opensource/ledgermatch:main`**. Reference the assigned issues and include launch/test commands, before-and-after test counts, sample inputs, screenshots or observed results, and steps to reproduce your original feature. Respond to review on the same branch.
+7. Demonstrate the required workflows and your original feature **in the running browser app**. Show a normal case and a boundary case, explain a design choice, and trace the visible result to Python. A CLI-only demonstration does not satisfy the browser-app requirement. Deployment is optional; a local browser demo is sufficient.
 
 ## Assessment
 
-| Criterion | Marks | Evidence |
+| Category | Marks | Evidence |
 |---|---:|---|
-| Codebase understanding | 15 | Trace an input from fixture through demo to result |
-| Problem solving | 25 | Three issue fixes (15), reasoning and edge cases (5), useful original feature (5) |
-| Working prototype | 25 | Reproducible setup (5), three workflows (15), feature demo (5) |
-| Code quality | 15 | Readability (5), maintainability (5), focused Git changes (5) |
-| Testing | 10 | Regression coverage (6), boundary cases and reproducible results (4) |
-| Demo and communication | 10 | Clear demonstration (4), technical viva (3), documentation evidence (3) |
+| Codebase understanding | 15 | Trace an input from the browser through Python to the rendered result. |
+| Problem solving | 25 | Correct the assigned issues, explain your reasoning and edge cases, and build a useful original feature. |
+| Working prototype | 25 | Reproduce the setup, demonstrate the required workflows and show the original browser feature. |
+| Code quality | 15 | Readable, maintainable code and focused Git changes. |
+| Testing | 10 | Original regression coverage, boundary cases and reproducible test evidence. |
+| Communication | 10 | A clear browser demo, technical viva and complete documentation. |
+| **Total** | **100** | |
 
-Code-only submissions are incomplete. Mentors check the three files before scoring.
-
-## Browser evaluation evidence
-
-Open one pull request from your fork branch to `Zenith-Opensource/ledgermatch:main`. Complete `approach.md`, `challenges.md`, `optimizations.md` and `ai-usage.md` in the root of your fork. Include launch and test commands, before/after evidence, a sample input, and steps to demonstrate your original browser feature.
+Code-only submissions are incomplete. Include the root documentation and evidence needed for a mentor to reproduce your work.
