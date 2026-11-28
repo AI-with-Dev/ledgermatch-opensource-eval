@@ -17,7 +17,7 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures"
 class ExporterTests(unittest.TestCase):
     def _sample_tables(self):
         sample = json.loads((FIXTURES / "sample_input.json").read_text(encoding="utf-8"))
-        tables, _ = _evaluate_values(sample)
+        tables, _, _ = _evaluate_values(sample)
         return tables, sample
 
     def test_csv_contents_for_sample_input(self):
