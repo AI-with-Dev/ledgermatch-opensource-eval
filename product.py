@@ -12,6 +12,20 @@ def evaluate(data):
     events=parse(data['events'],[str,str,int],'Payment notifications')
     lines=parse(data['settled'],[str,str,int],'Settlement lines')
     refunds=parse(data['refunds'],[str,whole,int],'Refund review')
+    unique_events=[]
+    seen_event_ids=set()
+    seen_payments=set()
+    for ref,event_id,amount in events:
+        if event_id in seen_event_ids:
+            continue
+        seen_event_ids.add(event_id)
+        if amount > 0:
+            payment=normalized(ref)
+            if payment in seen_payments:
+                continue
+            seen_payments.add(payment)
+        unique_events.append((ref,event_id,amount))
+    events=unique_events
     if len({i for i,_,_ in lines})!=len(lines):
         raise ValueError('Settlement line IDs must be unique')
     if any(cap==0 for _,cap,_ in refunds):
@@ -23,5 +37,5 @@ def evaluate(data):
         settled=sum(a for r,a in rows if normalized(r)==ref)
         balances.append((ref,expected,settled,expected-settled,match(ref,expected,rows)))
     headers=['Payment','Expected (paise)','Settled (paise)','Difference (paise)','Result']
-    return [('Follow-up exceptions',headers,[r for r in balances if r[-1]!='matched']),
+    return [('Follow-up exceptions',headers,balances),
             ('All payments',headers,balances),('Refund review',['Payment','Refund state'],[(r,state(c,v)) for r,c,v in refunds])]
